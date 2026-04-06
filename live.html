@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cards TikTok & Shopee</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        .magento-live-section {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            max-width: 1280px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #4b5563;
+            margin-bottom: 40px;
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        @media (min-width: 1024px) {
+            .live-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 card per row */
+            }
+        }
+
+        .live-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f3f4f6;
+            opacity: 0;
+            animation: fadeInCard 0.6s forwards;
+        }
+
+        .live-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .live-header {
+            height: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .tiktok-bg { background: linear-gradient(135deg, #000000, #ff2d55, #000000); }
+        .shopee-bg { background: linear-gradient(135deg, #ee4d2d, #ff6600); }
+
+        .live-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: livePulse 2s infinite;
+            z-index: 10;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+
+        .countdown-box {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 13px;
+            min-width: 14px;
+            display: none;
+            z-index: 10;
+        }
+
+        .countdown-box.show {
+            display: block;
+            animation: countdownPulse 2s infinite;
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .countdown-time {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .live-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .tiktok-btn { background: #ff2d55; color: white; }
+        .tiktok-btn:hover:not(:disabled) { background: #e02044; }
+        .shopee-btn { background: #ee4d2d; color: white; }
+        .shopee-btn:hover:not(:disabled) { background: #d93e1f; }
+
+        .live-button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .viewer-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body class="magento-live-section">
+
+    <div class="section-title"> Live Sekarang</div>
+    <div class="section-subtitle">TikTok & Shopee Live • 3 Card per Baris</div>
+
+    <div class="live-grid" id="live-grid">
+
+        <!-- CARD 1 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-1">LIVE</div>
+                <div class="countdown-box" id="countdown-1">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-1">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     TikTok Shop
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Diskon Gila 50% Hari Ini!</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-1">@shopeehaul_jkt</div>
+                    <div class="viewer-count" id="viewer-1">12.4K penonton</div>
+                </div>
+                <a href="#" id="link-1" class="live-button tiktok-btn">Gabung Live TikTok ▶️</a>
+            </div>
+        </div>
+
+        <!-- CARD 2 Shopee -->
+        <div class="live-card">
+            <div class="live-header shopee-bg">
+                <div class="live-badge" id="live-badge-2">LIVE</div>
+                <div class="countdown-box" id="countdown-2">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-2">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:48px; margin-bottom:4px;"></div>
+                    <div style="font-size:28px; font-weight:700;">SHOPEE</div>
+                    <div style="font-size:22px; margin-top:-6px;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(255,255,255,0.3); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Flash Sale
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Flash Sale 1 Jam Saja!</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-2">@shopeeliveofficial</div>
+                    <div class="viewer-count" id="viewer-2">8.7K penonton</div>
+                </div>
+                <a href="#" id="link-2" class="live-button shopee-btn">Gabung Live Shopee </a>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-3">LIVE</div>
+                <div class="countdown-box" id="countdown-3">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-3">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Beauty Live
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Review Skincare Viral</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-3">@beautybyheldan</div>
+                    <div class="viewer-count" id="viewer-3">4.9K penonton</div>
+                </div>
+                <a href="#" id="link-3" class="live-button tiktok-btn">Gabung Live TikTok ▶️</a>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-4">Sedang LIVE</div>
+                <div class="countdown-box" id="countdown-4">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-4">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Fashion Live
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Trend Fashion Terbaru 2026</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-4">@fashiontiktok_id</div>
+                    <div class="viewer-count" id="viewer-4">9.2K penonton</div>
+                </div>
+                <a href="#" id="link-4" class="live-button tiktok-btn">Gabung Live TikTok ▶️</a>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-5">LIVE</div>
+                <div class="countdown-box" id="countdown-5">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-5">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Gadget Live
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Unboxing Smartphone Baru</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-5">@gadgetreviewlive</div>
+                    <div class="viewer-count" id="viewer-5">6.8K penonton</div>
+                </div>
+                <a href="#" id="link-5" class="live-button tiktok-btn">Gabung Live TikTok </a>
+            </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-6">LIVE</div>
+                <div class="countdown-box" id="countdown-6">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-6">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Food Live
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Review Makanan Viral</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-6">@foodietiktok</div>
+                    <div class="viewer-count" id="viewer-6">11.3K penonton</div>
+                </div>
+                <a href="#" id="link-6" class="live-button tiktok-btn">Gabung Live TikTok </a>
+            </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="live-card">
+            <div class="live-header tiktok-bg">
+                <div class="live-badge" id="live-badge-7">LIVE</div>
+                <div class="countdown-box" id="countdown-7">
+                    <div class="countdown-label" style="font-size:11px; opacity:0.9;">MULAI DALAM</div>
+                    <div class="countdown-time" id="time-7">00:00:00</div>
+                </div>
+                <div style="text-align:center; z-index:5;">
+                    <div style="font-size:42px; font-weight:900; letter-spacing:-4px;">TIKTOK</div>
+                    <div style="font-size:28px; font-weight:700;">LIVE</div>
+                </div>
+                <div style="position:absolute; bottom:20px; left:20px; background:rgba(0,0,0,0.5); padding:6px 14px; border-radius:9999px; font-size:13px;">
+                     Home Live
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">Dekorasi Rumah Murah</div>
+                <div class="account-row">
+                    <div class="card-subtitle" id="username-7">@homelivinglive</div>
+                    <div class="viewer-count" id="viewer-7">5.1K penonton</div>
+                </div>
+                <a href="#" id="link-7" class="live-button tiktok-btn">Gabung Live TikTok </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================== CUSTOM JADWAL LIVE PER CARD ==================
+        // Format waktu: "HH:MM" (24 jam), duration dalam menit
+        const liveSchedules = {
+            1: { start: "10:00", duration: 120 },   // 10:00 - 12:00
+            2: { start: "14:00", duration: 180 },   // 14:00 - 17:00
+            3: { start: "10:30", duration: 90 },
+            4: { start: "11:00", duration: 120 },
+            5: { start: "14:30", duration: 150 },
+            6: { start: "15:00", duration: 120 },
+            7: { start: "16:00", duration: 60 }
+        };
+
+        const liveLinks = {
+            1: "https://www.tiktok.com/live/1234567890",
+            2: "https://shopee.co.id/live/987654321",
+            3: "https://www.tiktok.com/live/111222333",
+            4: "https://www.tiktok.com/live/444555666",
+            5: "https://www.tiktok.com/live/777888999",
+            6: "https://www.tiktok.com/live/000111222",
+            7: "https://www.tiktok.com/live/333444555"
+        };
+
+        function parseTime(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+
+        function formatTimeHHMMSS(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function getLiveStatus(cardId) {
+            const schedule = liveSchedules[cardId];
+            if (!schedule) return { isLive: false, countdownSeconds: null, label: "MULAI DALAM" };
+
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const startMinutes = parseTime(schedule.start);
+            const endMinutes = startMinutes + schedule.duration;
+
+            const isLiveNow = currentMinutes >= startMinutes && currentMinutes < endMinutes;
+
+            let countdownSeconds = null;
+            let label = "MULAI DALAM";
+
+            if (isLiveNow) {
+                // Hitung detik tersisa sampai selesai
+                const nowTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+                const endTotalSeconds = (endMinutes * 60);
+                countdownSeconds = Math.max(0, endTotalSeconds - nowTotalSeconds);
+                label = "BERAKHIR DALAM";
+            } else if (currentMinutes < startMinutes) {
+                // Hitung detik sampai mulai
+                const nowTotalSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+                const startTotalSeconds = startMinutes * 60;
+                countdownSeconds = Math.max(0, startTotalSeconds - nowTotalSeconds);
+                label = "MULAI DALAM";
+            }
+
+            return { isLive: isLiveNow, countdownSeconds, label };
+        }
+
+        function updateAllCards() {
+            for (let i = 1; i <= 7; i++) {
+                const status = getLiveStatus(i);
+
+                // Update LIVE badge
+                const badge = document.getElementById(`live-badge-${i}`);
+                if (badge) badge.style.display = status.isLive ? 'flex' : 'none';
+
+                // Update countdown
+                const countdownBox = document.getElementById(`countdown-${i}`);
+                const timeEl = document.getElementById(`time-${i}`);
+                const labelEl = countdownBox ? countdownBox.querySelector('.countdown-label') : null;
+
+                if (countdownBox && timeEl) {
+                    if (status.countdownSeconds !== null && status.countdownSeconds > 0) {
+                        countdownBox.classList.add('show');
+                        if (labelEl) labelEl.textContent = status.label;
+                        timeEl.textContent = formatTimeHHMMSS(status.countdownSeconds);
+                    } else {
+                        countdownBox.classList.remove('show');
+                    }
+                }
+
+                // Update button
+                const linkEl = document.getElementById(`link-${i}`);
+                if (linkEl) {
+                    linkEl.href = liveLinks[i] || "#";
+                    linkEl.style.pointerEvents = status.isLive ? "auto" : "none";
+                    linkEl.style.opacity = status.isLive ? "1" : "0.55";
+                }
+            }
+        }
+
+        // Inisialisasi
+        window.onload = function() {
+            // Set link
+            for (let i = 1; i <= 7; i++) {
+                const linkEl = document.getElementById(`link-${i}`);
+                if (linkEl) linkEl.href = liveLinks[i];
+            }
+
+            updateAllCards();
+            setInterval(updateAllCards, 1000); // Update setiap detik
+
+            console.log('%c Live Cards dengan countdown HH:MM:SS siap digunakan!', 'color:#10b981; font-weight:600');
+        };
+    </script>
+</body>
+</html>
